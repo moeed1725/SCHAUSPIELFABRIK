@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <title>SCHAUSPIELFABRIK</title>
+  </head>
+  <body>
+    <main class="container-fluid d-flex flex-column min-vh-100">
+      <div
+        id="Page1"
+        class="d-flex flex-column flex-wrap justify-content-center align-items-center min-vh-100 page-pedding"
+      >
+        <div class="d-flex justify-content-center align-items-center w-100">
+          <img
+            src="./assets/images/logo.jpg"
+            alt="Schauspielfabrik Logo"
+            class="img-fluid w-50"
+          />
+        </div>
+        <div
+          class="d-flex flex-column justify-content-center align-items-center text-center p-4 w-100 mt-3"
+        >
+          <h1 class="mb-4">Willkommen bei der Schauspielfabrik</h1>
+          <p class="mb-4">
+            Dein Tor zur Welt des Theaters und der darstellenden Künste.
+            Entdecke unsere Workshops, Events und vieles mehr.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary-custom btn-lg"
+            id="GetStarted"
+            onclick="Next(this.id)"
+          >
+            Jetzt starten
+          </a>
+        </div>
+      </div>
+
+      <div
+        id="header"
+        class="d-none page-pedding-top page-pedding-start page-pedding-end"
+      >
+        <div class="row justify-content-center">
+          <div class="col-md-2 p-0">
+            <div class="d-flex justify-content-center align-items-center w-100">
+              <img
+                src="./assets/images/logo-landscape.jpg"
+                alt="Schauspielfabrik Logo"
+                class="img-fluid w-100"
+              />
+            </div>
+          </div>
+          <div class="col-md-12 mt-3">
+            <div class="progress">
+              <div
+                class="progress-bar"
+                role="progressbar"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="width: 10%"
+                id="progressBar"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page2" class="pt-5 d-none">
+        <div class="row justify-content-center align-items-center mt-2">
+          <div class="col-md-8 p-0">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h4 class="card-title text-center">
+                  <strong>Frage 1:</strong> <span class="emoji">🎭</span><br />
+                </h4>
+                <h4 class="card-title text-center">
+                  Hast du bereits Schauspielerfahrung?
+                </h4>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <div
+                    id="Q1"
+                    class="btn-group w-50"
+                    role="group"
+                    aria-label="Basic example"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q1', 'Yes', this)"
+                    >
+                      Ja
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q1', 'Maybe', this)"
+                    >
+                      Vielleicht
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q1', 'No', this)"
+                    >
+                      Nein
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <p class="FEEDBACK" id="Q1_feedback">
+                    Cool 😎 – dann schauen wir mal, was zu deiner Reise passt…
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page3" class="pt-5 d-none">
+        <div class="row justify-content-center align-items-center mt-2">
+          <div class="col-md-8 p-0">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h4 class="card-title text-center">
+                  <strong>Frage 2:</strong> <span class="emoji">🌟</span><br />
+                </h4>
+                <h4 class="card-title text-center">
+                  Möchtest du Schauspiel zu deinem Beruf machen?
+                </h4>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <div
+                    id="Q2"
+                    class="btn-group w-50"
+                    role="group"
+                    aria-label="Basic example"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q2', 'Yes', this)"
+                    >
+                      Ja
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q2', 'Maybe', this)"
+                    >
+                      Vielleicht
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q2', 'No', this)"
+                    >
+                      Nein
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <p class="FEEDBACK" id="Q2_feedback">
+                    Cool 😎 – dann schauen wir mal, was zu deiner Reise passt…
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page4" class="pt-5 d-none">
+        <div class="row justify-content-center align-items-center mt-2">
+          <div class="col-md-8 p-0">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h4 class="card-title text-center">
+                  <strong>Frage 3:</strong> <span class="emoji">✨</span><br />
+                </h4>
+                <h4 class="card-title text-center">
+                  Oder geht es dir mehr um persönliche Entwicklung und das
+                  Verbessern deiner Fähigkeiten?
+                </h4>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <div
+                    id="Q3"
+                    class="btn-group w-50"
+                    role="group"
+                    aria-label="Basic example"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q3', 'Yes', this)"
+                    >
+                      Ja
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q3', 'Maybe', this)"
+                    >
+                      Vielleicht
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q3', 'No', this)"
+                    >
+                      Nein
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <p class="FEEDBACK" id="Q3_feedback">
+                    Cool 😎 – dann schauen wir mal, was zu deiner Reise passt…
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page5" class="pt-5 d-none">
+        <div class="row justify-content-center align-items-center mt-2">
+          <div class="col-md-8 p-0">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h4 class="card-title text-center">
+                  <strong>Frage 4:</strong> <span class="emoji">🤝</span><br />
+                </h4>
+                <h4 class="card-title text-center">
+                  Ist dir langfristiges Mentoring und nachhaltige Begleitung
+                  wichtig?
+                </h4>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <div
+                    id="Q4"
+                    class="btn-group w-50"
+                    role="group"
+                    aria-label="Basic example"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q4', 'Yes', this)"
+                    >
+                      Ja
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q4', 'Maybe', this)"
+                    >
+                      Vielleicht
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary-custom"
+                      onclick="selectAnswer('Q4', 'No', this)"
+                    >
+                      Nein
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  class="d-flex justify-content-center align-items-center mt-4"
+                >
+                  <p class="FEEDBACK" id="Q4_feedback">
+                    Cool 😎 – dann schauen wir mal, was zu deiner Reise passt…
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page6" class="pt-5 servicesSection d-none">
+        <div class="row justify-content-center align-items-center mt-2">
+          <div class="col-md-8 p-0">
+            <h4 class="text-center">
+              <strong>Unsere Empfehlung</strong> <br />
+            </h4>
+            <p class="text-center">
+              Basierend auf deinen Antworten
+              <span id="recommendedModels"></span>
+              schlagen wir dir folgendes Paket für deine Schauspielreise vor:
+            </p>
+
+            <div class="container my-3">
+              <div
+                class="row g-3 justify-content-center"
+                id="recommendedCardRow"
+              >
+                <!-- JS will inject the combined package card here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page7" class="pt-5 pb-4 d-none">
+        <div class="row justify-content-center">
+          <div class="col-md-8 col-lg-6">
+            <div class="card enhanced-card">
+              <div class="card-header-custom">
+                <h4 class="mb-0 position-relative">
+                  <i class="fas fa-graduation-cap me-2"></i>
+                  Ausgewählte Module
+                </h4>
+                <small class="opacity-75">Deine Lernreise</small>
+              </div>
+
+              <div class="card-body p-4">
+                <!-- Basisjahr Module -->
+                <div class="module-item">
+                  <div class="d-flex align-items-center">
+                    <div class="module-icon">
+                      <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div
+                        class="d-flex justify-content-between align-items-start"
+                      >
+                        <div>
+                          <h6 class="mb-1 fw-bold text-dark">Basisjahr</h6>
+                          <small class="text-muted">
+                            <span class="currency">CHF 790</span> / month
+                            <span class="duration-badge">12 months</span>
+                          </small>
+                        </div>
+                        <div class="price-tag">
+                          CHF <span class="amount">9,480</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Profijahr Module -->
+                <div class="module-item">
+                  <div class="d-flex align-items-center">
+                    <div class="module-icon">
+                      <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div
+                        class="d-flex justify-content-between align-items-start"
+                      >
+                        <div>
+                          <h6 class="mb-1 fw-bold text-dark">Profijahr</h6>
+                          <small class="text-muted">
+                            <span class="currency">CHF 890</span> / month
+                            <span class="duration-badge">12 months</span>
+                          </small>
+                        </div>
+                        <div class="price-tag">
+                          CHF <span class="amount">10,680</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mentorship Module -->
+                <div class="module-item">
+                  <div class="d-flex align-items-center">
+                    <div class="module-icon">
+                      <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div
+                        class="d-flex justify-content-between align-items-start"
+                      >
+                        <div>
+                          <h6 class="mb-1 fw-bold text-dark">Mentorship</h6>
+                          <small class="text-muted">
+                            <span class="currency">CHF 220</span> / month
+                            <span class="duration-badge">12 months</span>
+                          </small>
+                        </div>
+                        <div class="price-tag">
+                          CHF <span class="amount">2,640</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bewerbungsmaterial Module -->
+                <div class="module-item">
+                  <div class="d-flex align-items-center">
+                    <div class="module-icon">
+                      <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div
+                        class="d-flex justify-content-between align-items-start"
+                      >
+                        <div>
+                          <h6 class="mb-1 fw-bold text-dark">
+                            Bewerbungsmaterial
+                          </h6>
+                          <small class="text-muted">
+                            <span class="currency">CHF 290</span> / month
+                            <span class="duration-badge">12 months</span>
+                          </small>
+                        </div>
+                        <div class="price-tag">
+                          CHF <span class="amount">3,480</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Total Section -->
+                <div class="total-section pulse-animation">
+                  <div class="position-relative">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h5 class="mb-0">
+                          <i class="fas fa-calculator me-2"></i>
+                          Gesamtkosten
+                        </h5>
+                      </div>
+                      <div class="text-end">
+                        <h3 class="mb-0">CHF 26,280</h3>
+                        <small class="opacity-75">Komplettpaket</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Page8" class="pt-5 d-none">
+        <div class="row justify-content-center align-items-center mt-2 mb-3">
+          <div class="col-md-8 p-0">
+            <h4 class="text-center mb-4">
+              <strong
+                >📩 Fülle die Details unten aus – ein Teammitglied wird sich
+                bald bei dir melden</strong
+              >
+            </h4>
+          </div>
+          <div class="col-md-8 p-0">
+            <div class="card enhanced-card shadow-lg">
+              <div class="card-body pt-4 pb-4 px-4">
+                <!-- Back Button -->
+                <form id="contactForm">
+                  <div class="row g-3">
+                    <div class="col-md-6 col-12">
+                      <label for="name" class="form-label fw-semibold"
+                        >Vollständiger Name</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="name"
+                        name="name"
+                        placeholder="John Doe"
+                        required
+                      />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                      <label for="email" class="form-label fw-semibold"
+                        >E-Mail-Adresse</label
+                      >
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required
+                      />
+                    </div>
+
+                    <div class="col-md-12 col-12">
+                      <label for="phone" class="form-label fw-semibold"
+                        >Telefonnummer</label
+                      >
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="phone"
+                        name="phone"
+                        placeholder="+92 300 1234567"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mt-4">
+                    <button
+                      type="submit"
+                      id="submitButton"
+                      class="btn btn-primary-custom w-100"
+                    >
+                      🚀 Jetzt absenden
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="footer"
+        class="d-none page-pedding-bottom page-pedding-start page-pedding-end mt-auto"
+      >
+        <div class="row justify-content-center gap-2 gap-md-0">
+          <div class="col-md-2 p-0">
+            <button
+              type="button"
+              class="btn btn-secondary-custom w-100"
+              onclick="Back()"
+            >
+              <i class="fa-solid fa-angle-left"></i> Zurück
+            </button>
+          </div>
+          <div class="col-md-5"></div>
+          <div class="col-md-2 p-0">
+            <button
+              type="button"
+              id="NextButton"
+              class="btn btn-primary-custom w-100"
+              onclick="NextWithValidation(this.id)"
+            >
+              Weiter <i class="fa-solid fa-angle-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary-custom rounded-circle shadow-sm position-absolute"
+        style="bottom: 10px; left: 10px; width: 40px"
+        id="floatBack"
+        onclick="Back()"
+      >
+        <i class="fa-solid fa-angle-left" style="margin-left: -3px"></i>
+      </button>
+    </main>
+
+    <div class="d-none">
+      <div class="table-responsive">
+        <table class="table" id="PersonalDetailsTable">
+          <thead>
+            <tr>
+              <th>Vollständiger Name</th>
+              <th>E-Mail</th>
+              <th>Telefon</th>
+            </tr>
+          </thead>
+          <tbody id="personalDetailsData"></tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table" id="ModuleTable">
+          <thead>
+            <tr>
+              <th>Modul</th>
+              <th>Preis / Monat</th>
+              <th>Dauer</th>
+              <th>Gesamt</th>
+            </tr>
+          </thead>
+          <tbody id="modelData"></tbody>
+        </table>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table" id="QuestionTable">
+          <thead>
+            <tr>
+              <th>Frage</th>
+              <th>Antwort</th>
+            </tr>
+          </thead>
+          <tbody id="questionsData"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+      integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+      integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

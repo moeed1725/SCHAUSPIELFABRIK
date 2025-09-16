@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCHAUSPIELFABRIK – Konfigurator</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+    <!-- Google Font: Roboto Slab -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      :root {
+        --brand:#FD5B5B; /* highlight */
+        --brand-dark:#e24c4c;
+        --text:#1f2330;
+        --muted:#6b7280;
+        --card:#ffffff;
+        --bg:#fff9f9;
+      }
+      html,body{ height:100%; background:var(--bg); color:var(--text); font-family: 'Roboto Slab', serif; }
+      .brand{ color:var(--brand) !important; }
+      .btn-brand{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .btn-brand:hover{ background:var(--brand-dark); border-color:var(--brand-dark); color:#fff; }
+      .btn-outline-brand{ border-color:var(--brand); color:var(--brand); }
+      .btn-outline-brand:hover{ background:var(--brand); color:#fff; }
+      .progress-bar{ background: var(--brand) !important; }
+      .card{ border:0; border-radius:1.25rem; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+      .card-cta{ border-radius:1rem; }
+      .choice .btn{ border-radius:.85rem; }
+      .choice .btn.active{ background:var(--brand); color:#fff; border-color:var(--brand); }
+      .emoji{ font-size:1.25rem; }
+      .step-title{ font-weight:700; }
+      .subtle{ color:var(--muted); }
+      .package-pill{ display:inline-block; padding:.35rem .7rem; border-radius:999px; background:#fff0f0; color:var(--brand); font-weight:600; font-size:.9rem; }
+      .module-badge{ display:inline-block; border-radius:.75rem; padding:.35rem .6rem; background:#f6f8fa; margin:.15rem .25rem; font-size:.9rem; }
+      .price-lg{ font-size:1.5rem; font-weight:800; }
+      .divider{ height:1px; background:#eee; margin:1rem 0; }
+      .sticky-footer{ position:sticky; bottom:0; background:linear-gradient(to top, #fff, rgba(255,255,255,.7)); backdrop-filter:saturate(180%) blur(10px); border-top:1px solid #f2f2f2; }
+      .logo{ max-width:260px; }
+      .hero{ background:#fff; border-radius:1.5rem; padding:1.5rem; }
+
+      /* Print styles */
+      @media print {
+        .no-print { display:none !important; }
+        .card { box-shadow:none !important; border:1px solid #ddd; }
+        body { background:#fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container py-4 d-flex flex-column gap-3">
+      <!-- Header / Brand -->
+      <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?q=80&w=600&auto=format&fit=crop" alt="Schauspielfabrik" class="logo rounded-3 shadow-sm"/>
+          <div>
+            <h1 class="h3 m-0 step-title">Schauspielfabrik 🎭 Konfigurator</h1>
+            <div class="subtle">Playful, guided consultation – not a boring form.</div>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="package-pill"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Roboter‑Assistent</span>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress" role="progressbar" aria-label="Progress">
+        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <!-- Wizard Cards -->
+      <section id="wizard" class="d-flex flex-column gap-3">
+        <!-- Step template instances will be inserted here -->
+      </section>
+
+      <!-- Services recommendation -->
+      <section id="servicesSection" class="d-none">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="step-title text-center mb-1">Empfohlene Module <span class="emoji">🌟</span></h4>
+            <p class="text-center subtle mb-4">Basierend auf deinen Antworten schlagen wir Folgendes vor:</p>
+            <div id="serviceCards" class="row g-3 justify-content-center"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result / Summary -->
+      <section id="resultSection" class="d-none">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <h4 class="step-title m-0">Dein Paket <span class="emoji">🎬</span></h4>
+              <span id="packageName" class="package-pill">—</span>
+            </div>
+            <p id="packageReason" class="mt-2"></p>
+
+            <div class="row g-3">
+              <div class="col-12 col-lg-7">
+                <div class="hero">
+                  <h6 class="text-uppercase subtle mb-2">Enthaltene Module</h6>
+                  <div id="includedModules" class="mb-3"></div>
+                  <div class="divider"></div>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="subtle">Monatlich (12 Monate)</div>
+                      <div id="monthlyPrice" class="price-lg">CHF —</div>
+                    </div>
+                    <div class="text-end">
+                      <div class="subtle">Gesamtpreis</div>
+                      <div id="totalPrice" class="h4 m-0">CHF —</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-5">
+                <div class="card card-cta">
+                  <div class="card-body">
+                    <h6 class="text-uppercase subtle mb-2">Interesse?</h6>
+                    <form id="leadForm" class="needs-validation" novalidate>
+                      <div class="mb-2">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" name="name" required />
+                        <div class="invalid-feedback">Bitte Name angeben.</div>
+                      </div>
+                      <div class="mb-2">
+                        <label class="form-label">E‑Mail</label>
+                        <input type="email" class="form-control" name="email" required />
+                        <div class="invalid-feedback">Gültige E‑Mail angeben.</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Telefon</label>
+                        <input type="tel" class="form-control" name="phone" />
+                      </div>
+                      <button class="btn btn-brand w-100" type="submit">
+                        <i class="fa-solid fa-paper-plane me-2"></i> Anfrage senden
+                      </button>
+                      <div id="leadMsg" class="mt-2 small"></div>
+                    </form>
+                    <div class="divider"></div>
+                    <div class="d-grid gap-2">
+                      <button id="copyBtn" class="btn btn-outline-brand"><i class="fa-regular fa-copy me-2"></i>Ergebnis kopieren</button>
+                      <button id="printBtn" class="btn btn-outline-brand"><i class="fa-solid fa-file-pdf me-2"></i>Als PDF drucken</button>
+                      <a id="mailtoBtn" class="btn btn-outline-brand" href="#" target="_blank"><i class="fa-regular fa-envelope me-2"></i>Per E‑Mail senden</a>
+                    </div>
+                    <p class="subtle mt-2 mb-0">Optional: Per Google Sheet / CRM speichern – einfach Webhook-URL unten in den Code eintragen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky wizard footer -->
+      <div class="sticky-footer no-print py-3">
+        <div class="container">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-4 order-2 order-md-1 subtle">
+              <span id="feedbackText">Beantworte die Fragen – wir empfehlen dir das passende Paket. <span class="emoji">✨</span></span>
+            </div>
+            <div class="col-12 col-md-8 order-1 order-md-2 d-flex justify-content-end gap-2">
+              <button id="backBtn" class="btn btn-outline-brand"><i class="fa-solid fa-angle-left me-1"></i>Zurück</button>
+              <button id="nextBtn" class="btn btn-brand">Weiter<i class="fa-solid fa-angle-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <script>
+      /*******************
+       * Data / Catalog  *
+       *******************/
+      const MODULES = {
+        A: { key:'A', name:'Basisjahr', priceMonthly:790, durationMonths:12, icon:'fa-graduation-cap' },
+        B: { key:'B', name:'Profijahr', priceMonthly:890, durationMonths:12, icon:'fa-lightbulb' },
+        C: { key:'C', name:'Mentorship', priceMonthly:220, durationMonths:12, icon:'fa-handshake' },
+        D: { key:'D', name:'Bewerbungsmaterial', priceMonthly:290, durationMonths:12, icon:'fa-folder-open' }
+      };
+
+      const QUESTIONS = [
+        {
+          id: 'experience',
+          title: 'Hast du bereits Schauspielerfahrung?',
+          emoji: '🎭'
+        },
+        {
+          id: 'career',
+          title: 'Möchtest du Schauspiel zu deinem Beruf machen?',
+          emoji: '🌟'
+        },
+        {
+          id: 'growth',
+          title: 'Oder geht es dir eher um persönliches Wachstum und Skills?',
+          emoji: '✨'
+        },
+        {
+          id: 'mentorship',
+          title: 'Ist langfristiges Mentoring & nachhaltige Begleitung wichtig?',
+          emoji: '🤝'
+        },
+      ];
+
+      const FEEDBACKS = {
+        Yes: 'Cool 😎 – dann schauen wir, was zu deiner Reise passt…',
+        Maybe: 'Super 🙂 – wir helfen dir, Klarheit zu finden…',
+        No: 'Alles gut 👍 – wir finden trotzdem das Richtige für dich…'
+      };
+
+      /*******************
+       * State           *
+       *******************/
+      const state = {
+        step: 0, // 0..QUESTIONS.length
+        answers: {},
+        recommended: null,
+      };
+
+      /*******************
+       * Init / Render   *
+       *******************/
+      const wizardEl = document.getElementById('wizard');
+      const servicesSection = document.getElementById('servicesSection');
+      const serviceCards = document.getElementById('serviceCards');
+      const resultSection = document.getElementById('resultSection');
+      const progressBar = document.getElementById('progressBar');
+      const feedbackText = document.getElementById('feedbackText');
+      const backBtn = document.getElementById('backBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      function renderWizard(){
+        wizardEl.innerHTML = '';
+        QUESTIONS.forEach((q, idx) => {
+          const isActive = idx === state.step;
+          const card = document.createElement('div');
+          card.className = `card ${isActive?'':'d-none'}`;
+          card.innerHTML = `
+            <div class="card-body">
+              <h4 class="text-center step-title">Frage ${idx+1}/${QUESTIONS.length} ${q.emoji}</h4>
+              <h5 class="text-center mt-1">${q.title}</h5>
+              <div class="d-flex justify-content-center align-items-center mt-4 choice">
+                <div class="btn-group" role="group" aria-label="choices">
+                  ${['Yes','Maybe','No'].map(v=>`
+                    <button type="button" class="btn btn-outline-brand px-4" data-qid="${q.id}" data-value="${v}">
+                      ${v}
+                    </button>`).join('')}
+                </div>
+              </div>
+              <div class="d-flex justify-content-center align-items-center mt-3 subtle">
+                <span class="emoji me-2">💬</span>
+                <span id="fb-${q.id}">${state.answers[q.id]?FEEDBACKS[state.answers[q.id]]:'Wähle eine Option.'}</span>
+              </div>
+            </div>`;
+          wizardEl.appendChild(card);
+        });
+        updateButtons();
+        updateProgress();
+        attachChoiceHandlers();
+      }
+
+      function attachChoiceHandlers(){
+        wizardEl.querySelectorAll('button[data-qid]').forEach(btn=>{
+          const { qid, value } = btn.dataset;
+          if(state.answers[qid]===value){ btn.classList.add('active'); }
+          btn.addEventListener('click', ()=>{
+            state.answers[qid] = value;
+            // visual active
+            wizardEl.querySelectorAll(`button[data-qid="${qid}"]`).forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            // feedback
+            document.getElementById(`fb-${qid}`).textContent = FEEDBACKS[value];
+            feedbackText.textContent = FEEDBACKS[value];
+            // auto-advance after a tiny pause
+            setTimeout(()=>{
+              if(state.step < QUESTIONS.length-1){
+                state.step++;
+                showStep(state.step);
+              } else {
+                finalizeRecommendation();
+              }
+            }, 350);
+          });
+        });
+      }
+
+      function showStep(i){
+        state.step = Math.max(0, Math.min(QUESTIONS.length-1, i));
+        wizardEl.querySelectorAll('.card').forEach((c, idx)=>{
+          c.classList.toggle('d-none', idx!==state.step);
+        });
+        updateButtons();
+        updateProgress();
+      }
+
+      function updateButtons(){
+        backBtn.disabled = state.step===0;
+        nextBtn.textContent = state.step < QUESTIONS.length-1 ? 'Weiter' : 'Ergebnis anzeigen';
+      }
+
+      function updateProgress(){
+        const percent = Math.round((state.step)/QUESTIONS.length*100);
+        progressBar.style.width = percent + '%';
+        progressBar.ariaValueNow = String(percent);
+      }
+
+      /*******************
+       * Recommendation  *
+       *******************/
+      function finalizeRecommendation(){
+        // Ensure all answered
+        const allAnswered = QUESTIONS.every(q=>state.answers[q.id]);
+        if(!allAnswered){
+          // jump to first unanswered
+          const idx = QUESTIONS.findIndex(q=>!state.answers[q.id]);
+          showStep(idx);
+          feedbackText.textContent = 'Bitte alle Fragen beantworten.';
+          return;
+        }
+        // Compute recommendation
+        const { experience, career, growth, mentorship } = state.answers;
+        const included = new Set();
+        let packageName = 'Empfohlenes Paket';
+        let reason = '';
+
+        // Rules
+        if((experience==='No' || experience==='Maybe') && career==='No'){
+          // basics, no career ambitions
+          included.add('A');
+          packageName = 'Basisjahr – Einsteiger';
+          reason = 'Du möchtest die Grundlagen lernen, ohne Karriere‑Ambitionen. Daher empfehlen wir das Basisjahr.';
+        } else if ((experience==='No' || experience==='Maybe') && career==='Maybe'){
+          // basics, unsure about pro
+          included.add('A'); included.add('B');
+          packageName = 'Starter Pro (A+B)';
+          reason = 'Du willst Grundlagen aufbauen und bist unsicher bzgl. Profi‑Weg. A+B hält alle Optionen offen.';
+        } else if (career==='Yes'){
+          // wants career
+          included.add('A'); included.add('B');
+          if(mentorship==='Yes'){
+            included.add('C'); included.add('D');
+            packageName = 'All‑in‑One (A+B+C+D)';
+            reason = 'Du willst eine Karriere aufbauen und legst Wert auf langfristiges Mentoring – daher All‑in‑One.';
+          } else {
+            included.add('D');
+            packageName = 'Komplettpaket (A+B+D)';
+            reason = 'Du willst eine Karriere aufbauen – mit Basis & Profi‑Jahr plus Bewerbungsmaterial bist du bereit.';
+          }
+        } else if (experience==='Yes'){
+          // already basics, next level
+          if(mentorship==='Yes') included.add('C');
+          // Bewerbungsmaterial sinnvoll, wenn Richtung Karriere oder Wachstum
+          if(career!=='No' || growth!=='No') included.add('D');
+          if(included.size===0){ included.add('C'); }
+          packageName = included.has('C') && included.has('D') ? 'Next Level (C+D)' : (included.has('C') ? 'Mentorship (C)' : 'Bewerbungsmaterial (D)');
+          reason = 'Du hast bereits Grundlagen und möchtest den nächsten Schritt gehen.';
+        } else {
+          // fallback
+          included.add('A');
+          packageName = 'Basisjahr (A)';
+          reason = 'Sicherer Start mit solider Grundlage.';
+        }
+
+        const modules = Array.from(included).sort();
+        const monthly = modules.reduce((sum,k)=> sum + MODULES[k].priceMonthly, 0);
+        const total = modules.reduce((sum,k)=> sum + MODULES[k].priceMonthly*MODULES[k].durationMonths, 0);
+
+        state.recommended = { packageName, reason, modules, monthly, total };
+        renderRecommendation();
+      }
+
+      function renderRecommendation(){
+        // Show services tiles
+        servicesSection.classList.remove('d-none');
+        serviceCards.innerHTML = '';
+        state.recommended.modules.forEach(k=>{
+          const m = MODULES[k];
+          const col = document.createElement('div');
+          col.className = 'col-12 col-md-6';
+          col.innerHTML = `
+            <div class="card h-100">
+              <div class="card-body text-center">
+                <h5 class="mb-1"><i class="fa-solid ${m.icon} me-2 brand"></i>${m.name}</h5>
+                <div class="subtle">CHF ${m.priceMonthly.toLocaleString('de-CH')} / Monat · <span class="brand fw-bold">(${m.durationMonths} Monate)</span></div>
+              </div>
+            </div>`;
+          serviceCards.appendChild(col);
+        });
+
+        // Fill summary
+        document.getElementById('packageName').textContent = state.recommended.packageName;
+        document.getElementById('packageReason').textContent = `Empfehlung, weil: ${state.recommended.reason}`;
+        const inc = document.getElementById('includedModules');
+        inc.innerHTML = state.recommended.modules.map(k=>{
+          const m = MODULES[k];
+          return `<span class="module-badge"><i class="fa-solid ${m.icon} me-1"></i>${m.name}</span>`;
+        }).join(' ');
+        document.getElementById('monthlyPrice').textContent = `CHF ${state.recommended.monthly.toLocaleString('de-CH')}`;
+        document.getElementById('totalPrice').textContent = `CHF ${state.recommended.total.toLocaleString('de-CH')}`;
+
+        // Build actions
+        const mailto = buildMailto();
+        document.getElementById('mailtoBtn').href = mailto;
+
+        // Reveal result
+        resultSection.classList.remove('d-none');
+        feedbackText.textContent = 'Fertig! Unten findest du dein Ergebnis und kannst es verschicken.';
+        // Scroll to result
+        resultSection.scrollIntoView({ behavior:'smooth', block:'start' });
+
+        // Persist
+        try{ localStorage.setItem('sf_configurator', JSON.stringify({ answers:state.answers, recommended:state.recommended })); }catch(e){ }
+      }
+
+      /*******************
+       * Actions         *
+       *******************/
+      backBtn.addEventListener('click', ()=>{
+        if(state.step>0){
+          state.step--; showStep(state.step);
+        }
+      });
+      nextBtn.addEventListener('click', ()=>{
+        if(state.step < QUESTIONS.length-1){ showStep(state.step+1); }
+        else { finalizeRecommendation(); }
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', async ()=>{
+        const text = summaryText();
+        try{ await navigator.clipboard.writeText(text); toast('Ergebnis in die Zwischenablage kopiert.'); }
+        catch{ alert('Kopieren nicht möglich.'); }
+      });
+      document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+      // Lead form submit (email via mailto + optional webhook)
+      const leadForm = document.getElementById('leadForm');
+      const leadMsg = document.getElementById('leadMsg');
+      leadForm.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        if(!leadForm.checkValidity()){
+          leadForm.classList.add('was-validated');
+          return;
+        }
+        const data = Object.fromEntries(new FormData(leadForm).entries());
+        const payload = { ...data, timestamp:new Date().toISOString(), answers: state.answers, recommended: state.recommended };
+
+        // 1) Open mail client (works everywhere)
+        window.open(buildMailto(data), '_blank');
+
+        // 2) Optional: send to Google Apps Script / CRM webhook
+        const WEBHOOK_URL = '';
+        if(WEBHOOK_URL){
+          try{
+            await fetch(WEBHOOK_URL, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) });
+            leadMsg.textContent = 'Gesendet! Wir melden uns bald.';
+          }catch(err){
+            leadMsg.textContent = 'Gespeichert (lokal). Webhook fehlgeschlagen.';
+          }
+        } else {
+          leadMsg.textContent = 'E‑Mail geöffnet. Optional kannst du im Code einen Webhook hinterlegen.';
+        }
+      });
+
+      function buildMailto(form){
+        const r = state.recommended || { packageName:'—', modules:[], monthly:0, total:0 };
+        const body = encodeURIComponent(summaryText(form));
+        const to = (form && form.email) ? form.email : '';
+        const subject = encodeURIComponent(`Schauspielfabrik – Empfehlung: ${r.packageName}`);
+        // If you want to send to your address, set a default receiver here
+        const defaultReceiver = '';// e.g. 'info@schauspielfabrik.ch'
+        const recipient = defaultReceiver || to || '';
+        return `mailto:${recipient}?subject=${subject}&body=${body}`;
+      }
+
+      function summaryText(form){
+        const r = state.recommended;
+        const lines = [];
+        lines.push('Schauspielfabrik – Persönliche Empfehlung');
+        lines.push('');
+        lines.push(`Paket: ${r.packageName}`);
+        lines.push(`Begründung: ${r.reason}`);
+        lines.push('');
+        lines.push('Enthaltene Module:');
+        r.modules.forEach(k=>{ const m = MODULES[k]; lines.push(` • ${m.name} – CHF ${m.priceMonthly}/Monat (${m.durationMonths} Monate)`); });
+        lines.push('');
+        lines.push(`Monatlich (Summe): CHF ${r.monthly}`);
+        lines.push(`Gesamtpreis: CHF ${r.total}`);
+        lines.push('');
+        if(form){
+          lines.push('Kontakt:');
+          lines.push(`Name: ${form.name}`);
+          lines.push(`E‑Mail: ${form.email}`);
+          if(form.phone) lines.push(`Telefon: ${form.phone}`);
+        }
+        return lines.join('\n');
+      }
+
+      function toast(text){
+        feedbackText.textContent = text;
+        setTimeout(()=>{ feedbackText.textContent = FEEDBACKS[state.answers[QUESTIONS[state.step]?.id]] || 'Weiter so ✨'; }, 2200);
+      }
+
+      // Restore session if exists
+      (function init(){
+        renderWizard();
+        const saved = localStorage.getItem('sf_configurator');
+        if(saved){ try{ const obj = JSON.parse(saved); state.answers = obj.answers || {}; renderWizard(); if(obj.recommended){ state.recommended = obj.recommended; renderRecommendation(); } }catch(e){} }
+      })();
+    </script>
+  </body>
+</html>
